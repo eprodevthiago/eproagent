@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+itsdangerous
+python-dotenv
+reportlab
+pymupdf
+playwright
+claude-agent-sdk
+pytest
+httpx
+requests

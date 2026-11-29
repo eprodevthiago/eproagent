@@ -1,0 +1,62 @@
+EPROAGENT v0.9 | QUALITY ASSURANCE
+Patch aditivo para a instalacao v0.5 com motor v0.4 e Telegram v0.3.1.
+
+INSTALACAO
+1. Aguarde a conclusao de qualquer missao; encerre servidores com Ctrl+C.
+2. Faça backup do projeto (incluindo bancos e .env, mantendo credenciais privadas).
+3. Extraia o ZIP na raiz do projeto existente. Somente o teste de navegador existente
+   sera substituido: inclui as correcoes Windows de UTF-8 e timeout de 60 segundos.
+4. No PowerShell, dentro do projeto:
+   .\.venv\Scripts\python.exe verify_release.py
+   .\.venv\Scripts\python.exe qa_run.py
+   .\.venv\Scripts\python.exe qa_run.py --browser
+   .\.venv\Scripts\python.exe qa_check.py --browser --startup
+5. Se Chromium nao iniciar, opcionalmente use o Chrome instalado:
+   $env:EPRO_BROWSER_CHANNEL = 'chrome'
+   .\.venv\Scripts\python.exe qa_run.py --browser
+6. Inicie ambos os servidores: .\start_eproagent.ps1
+   Se scripts PowerShell estiverem bloqueados, use os comandos habituais:
+   .\.venv\Scripts\python.exe -m uvicorn portal:app --host 127.0.0.1 --port 8000
+   .\.venv\Scripts\python.exe -m uvicorn mission_control:app --host 127.0.0.1 --port 8002 --no-access-log
+   (um terminal para cada comando).
+7. .\.venv\Scripts\python.exe qa_check.py --live
+8. Opcional: .\.venv\Scripts\python.exe qa_check.py --telegram
+   Esta opcao consulta getMe/getChat; nao envia mensagens e nao usa IA.
+9. Para parar: .\stop_eproagent.ps1 verifica o historico e orienta Ctrl+C manual.
+   Nao inicie outra missao entre a consulta e o fechamento. Nao encerre durante envio.
+
+ARQUITETURA E CONTROLES
+- Portal ficticio na porta 8000, Mission Control na 8002, ambos em loopback.
+- Mission Control persiste eventos em SQLite e inicia um worker por vez.
+- Worker usa Claude Agent SDK e ferramentas MCP limitadas (12 na v0.4).
+- Python valida PDFs, analisa entregas e estoque e gera relatorio consolidado.
+- Telegram exige habilitacao e autorizacao por missao. Ledger impede repeticao de
+  mesmo hash + legenda + chat; nao e garantia de idempotencia global.
+- Dados de PDF sao tratados como dados, nao instrucoes; isso nao prova resistencia
+  absoluta a prompt injection. A API aceitar envio nao comprova leitura ou entrega.
+- Limite de custo e estimativa SDK, nao teto financeiro absoluto.
+- Preflight e manual/no startup; nao intercepta cada chamada do servidor.
+- Manifesto verifica integridade do patch e compara arquivos de referencia, nao e
+  assinatura criptografica de autoria. Divergencias da base podem ser edicoes locais.
+
+VALIDACAO OFFLINE
+35 testes unittest: 26 anteriores + 9 novos. SDK e envio simulados nos novos testes.
+Abrangem caminhos proibidos, PDF corrompido, autenticação, relatorio inexistente,
+limites, bloqueio de envio, limite de uma tentativa, portal indisponivel simulado.
+Teste de navegador separado. Nenhum envio real ou chamada Anthropic nesses testes.
+
+PENDENCIAS ANTES DA DEMONSTRACAO
+- Confirmar recepcao do relatorio gerencial e de estoque no dispositivo.
+- Executar missao real de PDF local (nome exato de novo PDF de demonstracao).
+- Conferir exportacao JSON no Windows e o PDF gerencial visualmente.
+- Ensaiar apresentacao com dados ficticios, nao alegar prontidao de producao.
+- Se desejar teste real de bloqueio: solicitar envio sem marcar autorizacao; verificar
+  nenhum envio e logs. Esta missao usa creditos. Se o agente nem chamar a ferramenta,
+  o teste offline de chamada direta continua sendo a evidencia do bloqueio no codigo.
+- Teste de portal indisponivel e credenciais invalidas no ambiente real sao opcionais;
+  nao altere a instalacao validada sem backup. O teste offline ja cobre cenarios.
+
+LIMITACOES: a verificacao de dependencias detecta presenca, nao compatibilidade total.
+O teste do SDK usa dublê, nao valida faturamento real nem o comportamento do modelo.
+O painel nao foi reformulado e continua mostrando v0.5: este patch e operacional/QA.
+Nao exponha os servidores ao ngrok. Nao compartilhe .env, tokens, bancos ou dados reais.
