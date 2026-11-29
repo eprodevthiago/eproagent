@@ -1,6 +1,6 @@
 # EproAgent v1.0 | Executive Demo
 
-Release consolidada da prova de conceito local da eprodev. Portal fictício, Claude Agent SDK, 12 ferramentas MCP no Mission Control, análise de PDFs, relatório gerencial, Telegram autorizado e auditoria SQLite. Não contém dados reais da Yanmaq, credenciais, históricos ou PDFs do usuário. WhatsApp permanece simulado. Não é uma versão certificada para produção.
+Release consolidada da prova de conceito local da eprodev. Portal fictício, Claude Agent SDK, 12 ferramentas MCP no Mission Control, análise de PDFs, relatório gerencial, Telegram autorizado e auditoria SQLite. A distribuição utiliza dados fictícios; credenciais, históricos e documentos pessoais permanecem na instalação local e não fazem parte do pacote. WhatsApp permanece simulado. Não é uma versão certificada para produção.
 
 ## Atualização da instalação existente (recomendada)
 
@@ -47,8 +47,8 @@ Portal: http://127.0.0.1:8000. Painel: http://127.0.0.1:8002 (Ctrl+F5 após atua
 
 - `docs/01_Arquitetura.md`: motor, ferramentas, limites e segurança.
 - `docs/02_Operacao_QA.md`: ensaio, testes, interpretação dos estados e aceite.
-- `docs/03_Demonstracao_Executiva.md`: roteiro ao dono da Yanmaq e evidências.
+- `docs/03_Demonstracao_Executiva.md`: roteiro de apresentação para gestores e evidências da demonstração.
 - `docs/04_Video.md`: roteiro de gravação e narração.
-- `docs/05_Piloto_Yanmaq.md`: proposta de implantação e critérios.
+- `docs/05_Piloto_Empresarial.md`: proposta de implantação e critérios.
 
 O manifesto verifica consistência dos arquivos distribuídos, não é uma assinatura digital. Arquivos locais extras não são verificados. Os custos exibidos são estimativas finais do SDK, não faturas. A API aceitar envio não comprova entrega ou leitura. O histórico não acompanha o ZIP; os registros anteriores são mantidos apenas ao atualizar a instalação existente.

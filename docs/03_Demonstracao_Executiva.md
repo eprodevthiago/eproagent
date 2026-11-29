@@ -1,4 +1,4 @@
-# Demonstração executiva | Yanmaq
+# Demonstração executiva | EproAgent
 
 ## Mensagem central
 
@@ -6,7 +6,7 @@ Uma instrução em linguagem natural pode acionar ferramentas específicas para 
 
 ## Roteiro de reunião (8–10 minutos)
 
-1. 0:00–1:00 — Problema: tarefas repetitivas de consulta, conferência, consolidação e comunicação. Validar com o dono quais são realmente prioritárias.
+1. 0:00–1:00 — Problema: tarefas repetitivas de consulta, conferência, consolidação e comunicação. Validar com os responsáveis pela operação quais são realmente prioritárias.
 2. 1:00–2:00 — Mostrar arquitetura: Claude Agent SDK seleciona ferramentas MCP Python, Playwright opera sistema autorizado, regras determinísticas calculam indicadores, auditoria registra resultados.
 3. 2:00–4:00 — Mostrar execução consolidada ao vivo ou histórico identificado como replay. Comando livre, navegador, dois downloads, validação, análise, relatório e Telegram autorizado. Se falhar, mostrar evidência e usar histórico sem alegar nova execução.
 4. 4:00–5:30 — Abrir o PDF gerencial e prioridades; mostrar hashes e regra ilustrativa. Confirmar o recebimento no Telegram se visível.

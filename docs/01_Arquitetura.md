@@ -29,7 +29,7 @@ Mission Control (FastAPI, HTML/CSS/JS, 8002) recebe objetivo e autorização exp
 - Falhas incertas não são repetidas automaticamente. Confirme o destino antes de outra missão.
 - Loopback, verificações de host/origem e token de requisição. Sem autenticação multiusuário de produção, isolamento por departamento, TLS público ou RBAC.
 - Orçamento de 0,50 USD e 20 turnos no exemplo, configuráveis; o orçamento do SDK não é garantia absoluta de faturamento. Sem verificação de saldo Anthropic por preflight.
-- PDFs são do formato fictício conhecido. Estoque crítico <=5 unidades é uma hipótese ajustável; atraso de 3+ dias tem prioridade alta. Não são regras oficiais da Yanmaq.
+- PDFs são do formato fictício conhecido. Estoque crítico <=5 unidades é uma hipótese ajustável; atraso de 3+ dias tem prioridade alta. São critérios ilustrativos, sujeitos à validação antes de uso em uma operação real.
 - Dados operacionais e texto enviado ao modelo precisam de avaliação de privacidade, retenção e autorização antes de produção. Logs locais não são invioláveis. Exportação JSON usa metadados selecionados; nomes fora do padrão de relatório podem ser omitidos da exportação.
 
 ## Dados persistentes locais

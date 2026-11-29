@@ -12,4 +12,4 @@ Estética tecnológica sóbria da eprodev. Use gravação real de tela e uma tri
 | 60–72 s | QA-01 bloqueado e exceção | “Quando falta autorização ou um recurso não existe, o agente respeita os limites e informa o operador.” |
 | 72–90 s | Visão executiva, dados reais de teste, marca | “Na missão demonstrativa, doze operações foram concluídas em 48 segundos, com custo estimado de IA inferior a dez centavos de dólar. EproAgent, desenvolvido pela eprodev. Próximo passo: um piloto com o processo real.” |
 
-Grave também uma versão contínua da missão principal, sem cortes, como evidência técnica. Se usar o histórico, rotule como execução anterior. Não use logo da Yanmaq ou alegue parceria sem autorização. Não mostrar custos projetados como economia comprovada.
+Grave também uma versão contínua da missão principal, sem cortes, como evidência técnica. Se usar o histórico, rotule como execução anterior. Use marcas e logotipos de terceiros somente com autorização e descreva corretamente eventuais relações comerciais. Não mostrar custos projetados como economia comprovada.

@@ -104,7 +104,7 @@ def generate_report(deliveries, stock, *, expected=None):
     if d['atrasados']: p('Revisar os pedidos atrasados com a logística, priorizando atrasos de três dias ou mais; confirmar prazo com o responsável.')
     if s['criticos']: p('Conferir saldo físico, reservas e demanda dos itens sinalizados; avaliar reposição ou transferência somente após validação humana.')
     if not d['atrasados'] and not s['criticos']: p('Manter o monitoramento periódico.')
-    p('Critérios e limitações','Heading2'); p(d['regra']); p(f"Estoque crítico: quantidade menor ou igual a {s['limite_critico']}. Limite ilustrativo global, não representa o estoque mínimo da Yanmaq. Prioridade ALTA: saldo zero; MEDIA: demais críticos. Sem previsão de demanda ou decisão automática de compra.")
+    p('Critérios e limitações','Heading2'); p(d['regra']); p(f"Estoque crítico: quantidade menor ou igual a {s['limite_critico']}. Limite global ilustrativo, definido apenas para esta demonstração. Prioridade ALTA: saldo zero; MEDIA: demais críticos. Sem previsão de demanda ou decisão automática de compra.")
     p('Fontes e integridade','Heading2')
     for r in (d,s): p(r['arquivo']+' | SHA-256: '+r['sha256'][:32]+' '+r['sha256'][32:],'SmallSource')
     def footer(c,doc):
